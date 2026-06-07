@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2562E'/%3E%3Cpath d='M9 9.5h6.5a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H9z' fill='%23FBF8F4'/%3E%3Cpath d='M23 9.5h-4.5a2.5 2.5 0 0 0-2.5 2.5v11a2 2 0 0 1 2-2H23z' fill='%23FBF8F4' opacity='.72'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FBF8F4" />
+    <meta name="description" content="Système de gestion de la bibliothèque ENSAM." />
+    <title>Bibliothèque · ENSAM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;450;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Évite le flash de thème : applique la préférence avant le premier paint.
+      try {
+        if (localStorage.getItem('bib.theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

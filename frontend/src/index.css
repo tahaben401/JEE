@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* Dark mode piloté par la classe .dark sur <html> (toggle manuel). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ *
+ *  Tokens — "Editorial-Tech" : papier chaud + encre + accent terracotta
+ *  Les variables brutes vivent ici ; @theme inline les expose à Tailwind
+ *  pour que `bg-surface`, `text-ink`, `border-border`… suivent le thème.
+ * ------------------------------------------------------------------ */
+:root {
+  --bg: #fbf8f4;
+  --bg-tint: #f3ece1;
+  --surface: #ffffff;
+  --surface-2: #f7f2ea;
+  --elevated: #ffffff;
+
+  --border: #ece4d7;
+  --border-strong: #ddd1bf;
+
+  --ink: #221c16;
+  --ink-soft: #6d6253;
+  --ink-faint: #9d9080;
+
+  --accent: #c2562e;
+  --accent-hover: #a8461f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7e6d9;
+  --accent-line: #e7c6b2;
+
+  --amber: #c98a3e;
+  --success: #3e7a56;
+  --success-soft: #e4efe7;
+  --danger: #b23a3a;
+  --danger-soft: #f6e3e0;
+  --warning: #bd8526;
+  --warning-soft: #f6ecd6;
+
+  --ring: rgb(194 86 46 / 0.32);
+  --shadow-tint: 36 26 16;
+}
+
+.dark {
+  --bg: #141009;
+  --bg-tint: #1b150d;
+  --surface: #1d1710;
+  --surface-2: #241d14;
+  --elevated: #221b13;
+
+  --border: #322a1e;
+  --border-strong: #463a29;
+
+  --ink: #f2ebdf;
+  --ink-soft: #b6a991;
+  --ink-faint: #877a66;
+
+  --accent: #e0744a;
+  --accent-hover: #ee835b;
+  --accent-ink: #1a1209;
+  --accent-soft: #2f2015;
+  --accent-line: #4a3320;
+
+  --amber: #d9a25c;
+  --success: #5ca27a;
+  --success-soft: #1c2a20;
+  --danger: #d56b6b;
+  --danger-soft: #2c1b19;
+  --warning: #d3a14f;
+  --warning-soft: #2a2113;
+
+  --ring: rgb(224 116 74 / 0.4);
+  --shadow-tint: 0 0 0;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-tint: var(--bg-tint);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-amber: var(--amber);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(36 26 16 / 0.04), 0 1px 3px rgb(36 26 16 / 0.06);
+  --shadow-card: 0 1px 2px rgb(36 26 16 / 0.05), 0 10px 30px -16px rgb(36 26 16 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(36 26 16 / 0.06), 0 22px 48px -22px rgb(36 26 16 / 0.28);
+  --shadow-ring: 0 0 0 1px rgb(36 26 16 / 0.04);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+
+  /* Scrollbar discrète et chaude */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-faint);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Utilitaires maison
+ * ------------------------------------------------------------------ */
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Grain papier très léger pour casser l'aplat "digital" */
+  .paper-grain {
+    background-image:
+      radial-gradient(rgb(36 26 16 / 0.035) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+  }
+
+  .accent-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.16),
+      transparent
+    );
+    animation: shimmer 1.6s var(--ease-out-expo) infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

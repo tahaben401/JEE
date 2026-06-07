@@ -2,9 +2,10 @@ INSERT INTO roles (name) VALUES ('ROLE_ADMIN') ON CONFLICT (name) DO NOTHING;
 INSERT INTO roles (name) VALUES ('ROLE_MANAGER') ON CONFLICT (name) DO NOTHING;
 INSERT INTO roles (name) VALUES ('ROLE_USER') ON CONFLICT (name) DO NOTHING;
 
+-- Hash BCrypt de "password" (vérifié avec BCryptPasswordEncoder). DO UPDATE => auto-réparé à chaque démarrage.
 INSERT INTO users (username, email, password, enabled)
-VALUES ('admin', 'admin@bibliotheque.ma', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', true)
-ON CONFLICT (email) DO NOTHING;
+VALUES ('admin', 'admin@bibliotheque.ma', '$2a$10$KLiwFCkB6axe90iLoAixwumI6FPS3QL5dLpr3kWmDqIImAUBj5NrC', true)
+ON CONFLICT (email) DO UPDATE SET password = EXCLUDED.password, enabled = true;
 
 INSERT INTO user_roles (user_id, role_id)
 SELECT u.id, r.id FROM users u, roles r
