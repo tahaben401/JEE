@@ -36,5 +36,18 @@ services:
     ports:
       - "8080:8080"
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: bibliotheque-frontend
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "5173:80"
+
 volumes:
   bibliotheque-postgres-data:

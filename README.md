@@ -13,10 +13,22 @@ Spring Boot 4 REST backend for library management.
 
 ## Run
 
-Start PostgreSQL and the backend with Docker:
+Start PostgreSQL, the backend, and the frontend with Docker:
 
 ```powershell
 docker compose up --build -d
+```
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+Backend:
+
+```text
+http://localhost:8080
 ```
 
 Swagger UI:
@@ -25,7 +37,7 @@ Swagger UI:
 http://localhost:8080/swagger-ui.html
 ```
 
-If you want to run the app outside Docker, the default database settings are:
+If you want to run the backend outside Docker, the default database settings are:
 
 ```text
 url: jdbc:postgresql://localhost:5433/bibliotheque_db
