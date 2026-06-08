@@ -7,13 +7,14 @@ import {
   type ReactNode,
 } from 'react';
 import { STORAGE } from '@/lib/api';
-import type { AuthUser, LoginPayload } from '@/types/api';
-import { loginRequest } from './auth.api';
+import type { AuthResponse, AuthUser, LoginPayload, RegisterPayload } from '@/types/api';
+import { loginRequest, registerRequest } from './auth.api';
 
 interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
   login: (payload: LoginPayload) => Promise<void>;
+  register: (payload: RegisterPayload) => Promise<void>;
   logout: () => void;
   hasRole: (...roles: string[]) => boolean;
 }
@@ -32,8 +33,7 @@ function readStoredUser(): AuthUser | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(readStoredUser);
 
-  const login = useCallback(async (payload: LoginPayload) => {
-    const res = await loginRequest(payload);
+  const persist = useCallback((res: AuthResponse) => {
     localStorage.setItem(STORAGE.access, res.accessToken);
     localStorage.setItem(STORAGE.refresh, res.refreshToken);
     const nextUser: AuthUser = {
@@ -44,6 +44,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE.user, JSON.stringify(nextUser));
     setUser(nextUser);
   }, []);
+
+  const login = useCallback(
+    async (payload: LoginPayload) => {
+      persist(await loginRequest(payload));
+    },
+    [persist],
+  );
+
+  const register = useCallback(
+    async (payload: RegisterPayload) => {
+      persist(await registerRequest(payload));
+    },
+    [persist],
+  );
 
   const logout = useCallback(() => {
     localStorage.removeItem(STORAGE.access);
@@ -62,8 +76,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, isAuthenticated: !!user, login, logout, hasRole }),
-    [user, login, logout, hasRole],
+    () => ({ user, isAuthenticated: !!user, login, register, logout, hasRole }),
+    [user, login, register, logout, hasRole],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
